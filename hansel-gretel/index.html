@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>헨젤과 그레텔 과자 집 탈출</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   이 페이지가 오프라인에서 무엇일 수 있는지 셋:
+   1) 물감이 번진 파스텔 동화책 펼침면 (바닐라 종이 위 수채화)
+   2) 사탕가게 진열장 (유리 항아리 속 알록달록한 사탕)
+   3) 리본을 두른 마카롱 선물 상자
+   → 고른 것: ① "파스텔 수채화 동화책 펼침면".
+   바탕: 바닐라 크림(#FFF7EA) 위에 딸기·민트·버터 물감이 번진 듯한
+   은은한 방사형 그라데이션. 표지는 동화책 표지처럼 그림이 화면을 꽉 채우고,
+   그 아래로 코스 카드(마카롱 색)가 층층이 쌓인다. 방 화면은 그림 한 장이
+   무대가 되고, 단서는 손글씨 쪽지(Gaegu)로 모달에 붙는다.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --cream:#FFF7EA; --cream-2:#FFEFD8; --card:#FFFDF8; --line:#EAD3B6;
+  --ink:#3D2A1E; --ink-soft:#6B5140;
+  --pink:#FFD6E0; --pink-deep:#C43B66;
+  --mint:#CFEFE2; --mint-deep:#1F7A5C;
+  --butter:#FFE8B0; --butter-deep:#8A5A12;
+  --choco:#E6CDB7; --choco-deep:#5C3A22;
+  --shadow: 0 10px 24px rgba(120,72,40,.14);
+}
+*{ box-sizing: border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; }
+html, body{ margin:0; padding:0; }
+body{
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(420px 300px at 8% 4%, rgba(255,190,210,.45), transparent 70%),
+    radial-gradient(380px 280px at 96% 18%, rgba(190,236,214,.5), transparent 70%),
+    radial-gradient(460px 320px at 50% 100%, rgba(255,226,170,.55), transparent 72%);
+  background-attachment: fixed;
+  min-height: 100vh; min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+button{ font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible{ outline: 3px solid #2F7BD6; outline-offset: 2px; }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.screen{ min-height: 100dvh; }
+
+/* ── 홈(표지) ─────────────────────────────── */
+#screen-home{ padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.home-hero{ position:relative; height: clamp(220px, 40vh, 340px); max-width: 860px; margin: 0 auto; overflow:hidden; border-radius: 0 0 30px 30px; box-shadow: 0 10px 26px rgba(150,90,40,.18); }
+.hero-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: 50% 62%; display:block; }
+.hero-shade{ position:absolute; inset:0; background: linear-gradient(to top, rgba(61,34,14,.8) 0%, rgba(61,34,14,.52) 30%, rgba(61,34,14,.14) 56%, rgba(255,255,255,0) 76%); }
+.hero-title{ position:absolute; left: 20px; right: 20px; bottom: 16px; color:#fff; }
+.hero-badge{ display:inline-block; background: rgba(255,255,255,.94); color:#8B4A12; font-family: Jua, Pretendard, sans-serif; font-size: 15px; padding: 4px 12px; border-radius: 999px; box-shadow: 0 3px 8px rgba(60,30,5,.2); }
+.hero-title h1{ font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: clamp(30px, 8.6vw, 46px); line-height:1.12; margin: 7px 0 0; color:#fff; text-shadow: 0 2px 0 rgba(70,32,6,.8), 0 4px 14px rgba(50,22,2,.75), 0 0 26px rgba(50,22,2,.5); letter-spacing: -.01em; }
+.hero-title h1 span{ color:#FFE9A8; }
+.hero-mute{ position:absolute; top: calc(12px + env(safe-area-inset-top)); right: 14px; }
+.icon-btn{ width:46px; height:46px; border-radius:50%; border:0; padding:0; background: rgba(255,255,255,.94); box-shadow: 0 3px 10px rgba(90,50,15,.2); font-size: 20px; display:grid; place-items:center; flex:none; }
+.icon-btn:active{ transform: scale(.94); }
+.home-body{ max-width: 560px; margin: 0 auto; padding: 18px 16px 10px; }
+.home-lead{ margin: 0 0 16px; font-size: 16px; color: var(--ink-soft); text-align:center; }
+.pick-title{ font-family: Jua, Pretendard, sans-serif; font-weight:400; font-size: 21px; margin: 0 0 10px; text-align:center; }
+.courses{ display:grid; gap: 12px; }
+.course{ border-radius: 22px; padding: 6px; box-shadow: 0 6px 16px rgba(120,72,40,.13); border: 2px solid rgba(255,255,255,.8); }
+.course-name, .course-tag, .course-record, .home-lead, .home-foot, .pick-title, .goal-line, .note-card, .hint-text, .clue-body p, .lock-intro p, .seq-prompt, .success-text, .empty-msg, .note-item b, .note-item small, .reward-card b, .stats span, .confirm-box p{ word-break: keep-all; }
+.course-pink{ background: linear-gradient(135deg, #FFE1E9, #FFD0DD); }
+.course-choco{ background: linear-gradient(135deg, #F4E2D2, #EAD0BA); }
+.course-caramel{ background: linear-gradient(135deg, #FFEABF, #FAD79B); }
+.course-main{ width:100%; display:flex; align-items:center; gap: 12px; border:0; background: transparent; padding: 10px 10px; border-radius: 16px; text-align:left; min-height: 72px; }
+.course-main:active{ transform: scale(.985); }
+.course-emoji{ font-size: 32px; flex: none; width: 48px; height: 48px; display:grid; place-items:center; background: rgba(255,255,255,.78); border-radius: 50%; box-shadow: inset 0 -2px 0 rgba(140,80,40,.12); }
+.course-info{ display:flex; flex-direction:column; gap: 1px; min-width:0; flex:1; }
+.course-line{ display:flex; align-items:center; gap: 6px; flex-wrap: wrap; }
+.course-name{ font-family: Jua, Pretendard, sans-serif; font-size: 18px; color: #4A2513; display:block; line-height:1.3; }
+.course-level{ font-size: 12.5px; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: rgba(255,255,255,.88); color: #6B3A1C; flex:none; }
+.course-tag{ font-size: 13.5px; color:#6B4630; }
+.course-record{ font-size: 13px; font-weight: 600; color:#8A4B1E; }
+.course-go{ font-family: Jua, Pretendard, sans-serif; font-size: 16px; background:#fff; padding: 8px 12px; border-radius: 999px; color:#8A3B12; box-shadow: 0 3px 0 rgba(150,90,40,.25); flex:none; }
+.course-resume{ display:block; width: calc(100% - 12px); margin: 2px 6px 4px; min-height: 44px; border-radius: 14px; border: 2px dashed rgba(120,70,30,.35); background: rgba(255,255,255,.72); font-weight:700; font-size: 15px; color:#5C3518; }
+.course-resume span{ font-weight:500; color:#7A583C; }
+.home-foot{ text-align:center; font-size: 13.5px; color: var(--ink-soft); margin: 16px 4px 0; word-break: keep-all; }
+@media (max-width: 420px){
+  .course-go{ font-size: 0; padding: 0; width: 36px; height: 36px; display: grid; place-items: center; flex: none; }
+  .course-go::before{ content: "→"; font-size: 19px; line-height: 1; }
+  .course-emoji{ width: 44px; height: 44px; font-size: 28px; }
+  .course-main{ gap: 10px; padding: 10px 8px; }
+}
+@media (max-width: 340px){
+  .home-body{ padding-left: 12px; padding-right: 12px; }
+  .course-emoji{ width: 40px; height: 40px; font-size: 25px; }
+}
+
+/* ── 게임 화면 ─────────────────────────────── */
+#screen-game{ padding-bottom: 96px; }
+.game-top{ display:flex; align-items:center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 14px 6px; max-width: 720px; margin: 0 auto; }
+.room-chip{ flex:1; min-width:0; background:#fff; border-radius: 16px; padding: 6px 12px; box-shadow: 0 2px 0 #EBD3B4; display:flex; flex-direction:column; line-height:1.2; }
+.room-chip span{ font-size: 12px; color: #855634; font-weight:700; }
+.room-chip strong{ font-family: Jua, Pretendard, sans-serif; font-weight:400; font-size: 19px; color: #4A2A14; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.stage-wrap{ max-width: 720px; margin: 0 auto; padding: 2px 14px 10px; }
+.goal-line{ margin: 4px 0 10px; font-size: 14.5px; color:#5B3A22; display:flex; gap:8px; align-items:baseline; }
+.goal-label{ flex:none; font-family: Jua, Pretendard, sans-serif; font-weight:400; font-size: 13px; background:#CDEBDD; color:#145C43; border-radius: 999px; padding: 2px 10px; }
+.stage{ position:relative; width:100%; aspect-ratio: 4 / 3; border-radius: 22px; overflow:hidden; background:#F3E2CC; box-shadow: 0 0 0 4px #fff, 0 10px 26px rgba(110,60,25,.2); }
+.stage img{ width:100%; height:100%; object-fit: cover; display:block; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+#hotspots{ position:absolute; inset:0; }
+.stage-tip{ text-align:center; font-size: 13.5px; color:#7A573E; margin: 10px 0 0; }
+.hotspot{ position:absolute; transform: translate(-50%,-50%); width: clamp(44px, 12vw, 54px); height: clamp(44px, 12vw, 54px); border-radius:50%; border:0; padding:0; background: rgba(255,252,244,.92); box-shadow: 0 0 0 3px rgba(255,255,255,.6), 0 5px 14px rgba(90,50,20,.32); display:grid; place-items:center; -webkit-tap-highlight-color: transparent; }
+.hotspot .hs-icon{ font-size: 23px; line-height:1; filter: drop-shadow(0 1px 1px rgba(80,40,10,.25)); pointer-events:none; }
+.hotspot::before{ content:""; position:absolute; inset:-7px; border-radius:50%; border: 2.5px solid rgba(255,255,255,.95); box-shadow: 0 0 12px rgba(255,240,180,.9); animation: hsPing 1.9s ease-out infinite; pointer-events:none; }
+.hotspot::after{ content:""; position:absolute; inset:0; border-radius:50%; box-shadow: inset 0 0 0 2px rgba(255,183,74,.6); pointer-events:none; }
+.hotspot:active{ transform: translate(-50%,-50%) scale(.92); }
+.hotspot.solved{ background: rgba(226,248,236,.94); box-shadow: 0 0 0 3px rgba(255,255,255,.6), 0 4px 10px rgba(40,90,60,.22); }
+.hotspot.solved::before{ animation:none; opacity:0; }
+.hotspot.solved .hs-icon{ opacity:.4; filter: grayscale(.3); }
+.hs-check{ position:absolute; right:-5px; top:-5px; width:21px; height:21px; border-radius:50%; background:#25935F; color:#fff; font-size:13px; font-weight:800; display:none; place-items:center; line-height:1; box-shadow: 0 2px 4px rgba(20,70,40,.35); }
+.hotspot.solved .hs-check{ display:grid; }
+@keyframes hsPing{ 0%{ transform: scale(.92); opacity:.95; } 100%{ transform: scale(1.45); opacity:0; } }
+
+.game-bottom{ position: fixed; left:0; right:0; bottom:0; z-index:20; display:flex; align-items:center; gap:10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); max-width: 720px; margin: 0 auto; background: linear-gradient(to top, rgba(255,247,234,.99) 60%, rgba(255,247,234,.84)); border-top: 1.5px solid rgba(214,177,134,.45); border-radius: 20px 20px 0 0; box-shadow: 0 -4px 18px rgba(120,72,40,.08); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pill-btn{ min-height: 48px; border-radius: 16px; border:0; padding: 0 14px; font-family: Jua, Pretendard, sans-serif; font-weight:400; font-size: 17px; display:inline-flex; align-items:center; gap: 6px; box-shadow: 0 3px 0 #E2C29D; white-space:nowrap; }
+.pill-btn:active{ transform: translateY(2px); box-shadow: 0 1px 0 #E2C29D; }
+.hint-btn{ background:#FFF0BE; color:#6B3F00; }
+.bag-btn{ background:#D9F2E4; color:#145C43; }
+.count-badge{ min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background:#1F7A5C; color:#fff; font-family: Pretendard, sans-serif; font-size: 12.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+.timer{ margin-left:auto; display:flex; align-items:center; gap:4px; min-height: 48px; padding: 0 12px; border-radius: 16px; background:#fff; box-shadow: 0 3px 0 #E5C9A8; font-family: Jua, Pretendard, sans-serif; font-size: 19px; color:#4A2A14; font-variant-numeric: tabular-nums; }
+
+/* ── 모달/시트 ─────────────────────────────── */
+.modal-root{ position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center; }
+.modal-backdrop{ position:absolute; inset:0; background: rgba(57,34,18,.5); }
+.sheet{ position:relative; width:100%; max-width: 560px; max-height: 90dvh; background: var(--cream); border-radius: 26px 26px 0 0; display:flex; flex-direction:column; box-shadow: 0 -8px 30px rgba(60,30,10,.3); animation: sheetUp .22s ease-out; }
+.sheet.shake{ animation: shake .38s; }
+.sheet-head{ display:flex; align-items:center; justify-content:space-between; gap: 10px; padding: 12px 16px 4px; flex:none; }
+.sheet-head h3{ font-family: Jua, Pretendard, sans-serif; font-weight:400; font-size: 22px; margin:0; color: var(--ink); line-height:1.25; }
+.modal-x{ width:44px; height:44px; border-radius:50%; border:0; background:#F3E2CF; font-size:18px; color: var(--ink); flex:none; display:grid; place-items:center; }
+.modal-x:active{ transform: scale(.93); }
+.sheet-body{ padding: 2px 16px calc(16px + env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@keyframes sheetUp{ from{ transform: translateY(26px); opacity:.4; } to{ transform: translateY(0); opacity:1; } }
+@keyframes shake{ 0%,100%{ transform: translateX(0); } 20%{ transform: translateX(-7px); } 40%{ transform: translateX(6px); } 60%{ transform: translateX(-5px); } 80%{ transform: translateX(4px); } }
+@media (min-width: 700px){
+  .modal-root{ align-items:center; }
+  .sheet{ border-radius: 26px; max-height: 86dvh; }
+}
+
+.zoom-frame{ width:100%; aspect-ratio: 3 / 1; border-radius: 18px; background-repeat:no-repeat; background-color:#F3E2CC; box-shadow: inset 0 0 0 3px #fff, 0 4px 12px rgba(120,72,40,.16); margin: 2px 0 10px; }
+.clue-body p{ margin: 8px 0; font-size: 16px; }
+.clue-body b{ color: #9C3A18; }
+.big-row{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap: 2px 8px; font-size: clamp(24px, 7.4vw, 32px); line-height:1.3; text-align:center; margin: 12px 4px; }
+.note-card{ background:#FFF1D6; border: 2px dashed #E2B77E; border-radius: 16px; padding: 12px 14px; font-family: Gaegu, Pretendard, sans-serif; font-size: 21px; line-height: 1.55; color:#3D2A1E; margin: 10px 0; }
+.note-card b{ color:#A23B12; }
+.equation-list{ display:grid; gap: 4px; text-align:center; font-size: 26px; }
+.small{ font-size: 14px; color: var(--ink-soft); }
+.saved-tag{ font-size: 13.5px; color:#1F6B52; background:#DFF3E8; border-radius: 12px; padding: 7px 12px; margin: 12px 0 10px; font-weight: 600; }
+.saved-tag.none{ display:none; }
+.legend{ list-style:none; padding:0; margin: 8px 0; display:grid; gap: 6px; }
+.legend li{ background:#fff; border-radius: 12px; padding: 8px 12px; font-size: 16px; box-shadow: 0 2px 0 #EFDCC3; }
+
+.lock-intro p{ margin: 6px 0; font-size: 15.5px; }
+.lock-intro .note-card{ margin: 8px 0; padding: 10px 12px; }
+@media (max-height: 700px){
+  .zoom-frame{ aspect-ratio: 4 / 1; }
+  .sheet-head h3{ font-size: 20px; }
+  .note-card{ font-size: 19px; padding: 10px 12px; }
+}
+.code-display{ display:flex; justify-content:center; gap: 10px; margin: 10px 0 2px; }
+.code-box{ width: 50px; height: 52px; border-radius: 14px; background:#fff; border: 2px solid #E9CFAF; display:grid; place-items:center; font-family: Jua, Pretendard, sans-serif; font-size: 28px; color: var(--ink); box-shadow: 0 3px 0 #EBD3B4; }
+.code-box.filled{ border-color:#F2A93B; background:#FFF6DF; }
+.code-display.bad .code-box{ border-color:#D9534F; background:#FFEBEA; }
+.keypad{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 320px; margin: 10px auto 0; }
+.key{ height: 50px; border-radius: 15px; border:0; background:#fff; box-shadow: 0 3px 0 #E2C7A5; font-family: Jua, Pretendard, sans-serif; font-size: 23px; color: var(--ink); padding:0; }
+.key:active{ transform: translateY(2px); box-shadow: 0 1px 0 #E2C7A5; }
+.key.key-util{ font-size: 17px; background:#F6E3CE; font-family: Pretendard, sans-serif; font-weight:700; }
+.lock-msg{ text-align:center; min-height: 24px; font-size: 14.5px; font-weight: 600; color: var(--choco-deep); margin: 6px 0 0; }
+.lock-msg.err{ color:#B3261E; }
+.lock-msg.ok{ color:#1F7A5C; }
+
+.seq-prompt{ text-align:center; font-size: 14.5px; color: var(--ink-soft); margin: 4px 0 8px; }
+.seq-slots{ display:flex; justify-content:center; gap: 8px; margin: 4px 0 6px; min-height: 56px; flex-wrap: wrap; }
+.seq-slot{ width: 54px; height: 54px; border-radius: 16px; border: 2px dashed #E2C7A5; background:#fff; display:grid; place-items:center; font-size: 26px; }
+.seq-slot.filled{ border-style: solid; border-color:#F2A93B; background:#FFF6DF; }
+.swatch{ display:inline-block; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 -3px 0 rgba(0,0,0,.14), 0 0 0 2px rgba(255,255,255,.7); vertical-align: middle; }
+.seq-options{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+.seq-opt{ min-height: 60px; border-radius: 18px; border:0; background:#fff; box-shadow: 0 3px 0 #E2C7A5; font-family: Jua, Pretendard, sans-serif; font-size: 19px; display:flex; align-items:center; justify-content:center; gap: 8px; color: var(--ink); padding: 6px 8px; }
+.seq-opt:active{ transform: translateY(2px); box-shadow: 0 1px 0 #E2C7A5; }
+
+.key-lock-box{ text-align:center; padding: 10px 6px 6px; }
+.key-lock-icon{ font-size: 42px; }
+.key-lock-box p{ margin: 8px 0 14px; font-size: 16px; }
+
+.success-panel{ text-align:center; padding: 4px 0 6px; }
+.success-emoji{ font-size: 40px; line-height:1.2; }
+.success-text{ font-family: Jua, Pretendard, sans-serif; font-size: 20px; color: #1F6B52; margin: 8px 0 10px; line-height:1.4; }
+.reward-card{ display:flex; align-items:center; gap: 12px; text-align:left; background:#FFF1D6; border: 2px solid #F0C98A; border-radius: 16px; padding: 10px 12px; margin: 10px 0; }
+.reward-emoji{ font-size: 30px; flex:none; }
+.reward-card b{ display:block; font-family: Jua, Pretendard, sans-serif; font-weight:400; font-size: 18px; color:#5C3518; }
+.reward-card span:not(.reward-emoji){ font-size: 13.5px; color:#7A573E; }
+
+.btn-primary{ min-height: 52px; border-radius: 18px; border:0; padding: 0 22px; background:#C93B68; color:#fff; font-family: Jua, Pretendard, sans-serif; font-size: 20px; box-shadow: 0 4px 0 #96284C; }
+.btn-primary:active{ transform: translateY(2px); box-shadow: 0 2px 0 #96284C; }
+.btn-ghost{ min-height: 52px; border-radius: 18px; border: 2px solid #E6C9A8; padding: 0 20px; background:#fff; color: var(--ink); font-family: Jua, Pretendard, sans-serif; font-size: 19px; box-shadow: 0 3px 0 #E6C9A8; }
+.btn-ghost:active{ transform: translateY(2px); box-shadow: 0 1px 0 #E6C9A8; }
+.wide{ display:block; width: 100%; }
+
+.hint-top{ font-size: 15px; color: var(--ink-soft); margin: 2px 0 12px; text-align:center; }
+.hint-block{ background:#fff; border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 2px 0 #EFDCC3; }
+.hint-block .btn-ghost{ box-shadow:none; border-style: dashed; background: #FFF9EC; }
+.hint-head{ font-family: Jua, Pretendard, sans-serif; font-size: 18px; color:#6B3F00; margin-bottom: 6px; }
+.hint-text{ margin: 4px 0 2px; font-size: 16px; color:#3D2A1E; background:#FFF6DF; border-radius: 12px; padding: 10px 12px; line-height:1.55; }
+
+.bag-h{ font-family: Jua, Pretendard, sans-serif; font-weight:400; font-size: 18px; margin: 12px 0 8px; color:#4A2A14; }
+.empty-msg{ font-size: 14.5px; color: var(--ink-soft); background:#fff; border-radius: 14px; padding: 12px 14px; margin: 0 0 8px; }
+.note-item{ display:flex; align-items:center; gap: 10px; width:100%; text-align:left; border:0; background:#fff; border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 2px 0 #EFDCC3; min-height: 54px; }
+.note-item .note-emoji{ font-size: 24px; flex:none; }
+.note-item b{ display:block; font-size: 15.5px; color:#4A2A14; }
+.note-item small{ font-size: 13px; color:#7A573E; font-family: Gaegu, Pretendard, sans-serif; font-size: 16px; line-height:1.25; }
+
+.confirm-box{ text-align:center; padding: 4px 0 4px; }
+.confirm-emoji{ font-size: 42px; }
+.confirm-box p{ font-size: 17px; margin: 8px 0 14px; line-height:1.55; }
+.confirm-btns{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ── 클리어 화면 ─────────────────────────────── */
+#screen-clear{ position:relative; padding-bottom: calc(24px + env(safe-area-inset-bottom)); overflow:hidden; }
+.clear-confetti{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+.clear-confetti span{ position:absolute; top:-24px; display:block; animation: confettiFall linear forwards; }
+@keyframes confettiFall{ to{ transform: translateY(115vh) rotate(720deg); opacity:.75; } }
+.clear-hero{ position:relative; height: clamp(180px, 32vh, 280px); max-width: 760px; margin: 0 auto; }
+.clear-img{ width:100%; height:100%; object-fit: cover; object-position: 50% 60%; display:block; border-radius: 0 0 30px 30px; }
+.clear-card{ position:relative; z-index:3; max-width: 520px; margin: -40px auto 0; padding: 18px 18px 22px; background: var(--cream); border-radius: 26px; box-shadow: 0 12px 30px rgba(90,50,20,.22); border: 2px solid #fff; text-align:center; }
+.clear-kicker{ display:inline-block; font-family: Jua, Pretendard, sans-serif; font-size: 16px; color:#8A4A10; background:#FFE9B8; border-radius: 999px; padding: 4px 14px; margin: 0; }
+#clear-title{ font-family: Jua, Pretendard, sans-serif; font-weight:400; font-size: clamp(24px, 6.8vw, 30px); color:#4A2A14; margin: 10px 0 2px; line-height:1.25; }
+#clear-sub{ font-size: 14.5px; color: var(--ink-soft); margin: 0 0 8px; }
+.stars{ font-size: 40px; line-height:1.1; letter-spacing: 4px; margin: 4px 0 10px; }
+.stars .on{ color:#F2A31B; text-shadow: 0 2px 0 #B56F00; }
+.stars .off{ color:#E3D2BC; }
+.stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 10px; }
+.stats > div{ background:#fff; border-radius: 16px; padding: 10px 6px; box-shadow: 0 2px 0 #EFDCC3; display:flex; flex-direction:column; gap: 2px; }
+.stats span{ font-size: 12.5px; color:#7A573E; }
+.stats b{ font-family: Jua, Pretendard, sans-serif; font-weight:400; font-size: 19px; color:#4A2A14; }
+.new-record{ display:inline-block; font-weight: 700; font-size: 14.5px; color:#8A4A10; background:#FFE9B8; border-radius: 999px; padding: 4px 12px; margin: 2px 0 10px; }
+.clear-btns{ display:grid; gap: 10px; margin-top: 6px; }
+
+@media (prefers-reduced-motion: reduce){
+  .hotspot::before{ animation: none; opacity: .8; }
+  .sheet{ animation: none; }
+  .clear-confetti{ display: none; }
+}
+
+/* ── 다크 모드 (저녁 동화책 느낌) ─────────────── */
+@media (prefers-color-scheme: dark){
+  :root{
+    --cream:#221811; --cream-2:#2B1F16; --card:#31241A; --line:#5A4433;
+    --ink:#FBEFE0; --ink-soft:#D8C3AD;
+  }
+  body{ background-image:
+    radial-gradient(420px 300px at 8% 4%, rgba(150,60,90,.25), transparent 70%),
+    radial-gradient(380px 280px at 96% 18%, rgba(40,110,85,.25), transparent 70%),
+    radial-gradient(460px 320px at 50% 100%, rgba(150,100,30,.25), transparent 72%); }
+  .home-lead, .home-foot, .stage-tip, .goal-line, .seq-prompt{ color: var(--ink-soft); }
+  .room-chip, .timer, .code-box, .seq-slot, .seq-opt, .key, .ledger li, .legend li, .hint-block, .hint-text, .note-item, .empty-msg, .stats > div, .note-card, .reward-card{ background:#3A2A1E; color: var(--ink); box-shadow:none; border-color:#6B5140; }
+  .room-chip strong, .timer, #clear-title, .stats b, .bag-h, .note-item b, .hint-text, .reward-card b, .hint-head{ color: var(--ink); }
+  .note-card{ background:#3A2A1E; }
+  .note-card b{ color:#FFB38A; }
+  .clue-body b{ color:#FFB38A; }
+  .sheet, .clear-card{ background:#2B1F16; border-color:#5A4433; }
+  .modal-x, .key.key-util{ background:#4A382A; color: var(--ink); }
+  .btn-ghost{ background:#3A2A1E; color: var(--ink); border-color:#6B5140; box-shadow:none; }
+  .code-box.filled, .seq-slot.filled{ background:#4A382A; border-color:#F2A93B; }
+  .course-main{ color: var(--ink); }
+  .course-pink{ background: linear-gradient(135deg, #4B2A36, #3E222C); }
+  .course-choco{ background: linear-gradient(135deg, #3E2E22, #33261C); }
+  .course-caramel{ background: linear-gradient(135deg, #4A3A1E, #3C2E18); }
+  .course-name{ color:#FFE9D2; }
+  .course-level{ background: rgba(255,255,255,.14); color:#F3E1CD; }
+  .course-tag, .course-record{ color:#E3CDB8; }
+  .course-go{ background:#FFF3E0; color:#7A3210; }
+  .course-resume{ background: rgba(255,255,255,.1); color:#F3E1CD; border-color: rgba(255,255,255,.3); }
+  .course-resume span{ color:#D8C3AD; }
+  .course-emoji{ background: rgba(255,255,255,.16); }
+  .icon-btn{ background:#3A2A1E; color:#FBEFE0; }
+  .game-bottom{ background: linear-gradient(to top, rgba(34,24,17,.99) 60%, rgba(34,24,17,.85)); border-top-color:#5A4433; }
+  .hotspot{ background: rgba(58,42,30,.9); }
+  .hotspot.solved{ background: rgba(30,70,52,.92); }
+  .confirm-box p, .clue-body p, .lock-intro p{ color: var(--ink); }
+  .small, .saved-tag{ color:#CFEBDC; }
+  .saved-tag{ background:#24483A; }
+  .lock-msg{ color:#F0D9BE; }
+  .hint-top{ color: var(--ink-soft); }
+}
+
+@media (min-width: 720px){
+  .course-main{ padding: 12px 12px; }
+  .stage-wrap{ padding: 4px 16px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 홈(표지) ═══════════ -->
+<section id="screen-home" class="screen" aria-label="헨젤과 그레텔 과자 집 탈출 시작 화면">
+  <header class="home-hero">
+    <img class="hero-img" src="assets/cover.jpg" alt="설탕과 크림으로 덮인 과자 집과 막대사탕 나무가 있는 정원">
+    <div class="hero-shade"></div>
+    <button class="icon-btn hero-mute mute-btn" type="button" aria-label="소리 끄기" aria-pressed="false">🔊</button>
+    <div class="hero-title">
+      <span class="hero-badge">🍭 미니 방탈출</span>
+      <h1>헨젤과 그레텔<br><span>과자 집 탈출</span></h1>
+    </div>
+  </header>
+  <main class="home-body">
+    <p class="home-lead">과자 집에 갇혔어요! 반짝이는 곳을 눌러 단서를 찾고, 세 개의 방을 탈출해요.</p>
+    <h2 class="pick-title">어떤 코스로 도전할까요?</h2>
+    <div class="courses" id="course-list"></div>
+    <p class="home-foot">💡 막히면 힌트 버튼이 있어요. 난이도는 언제든 바꿔서 다시 도전할 수 있어요!</p>
+  </main>
+</section>
+
+<!-- ═══════════ 게임 화면 ═══════════ -->
+<section id="screen-game" class="screen" aria-label="방탈출 게임 화면" hidden>
+  <header class="game-top">
+    <button id="btn-home" class="icon-btn" type="button" aria-label="그만하고 나가기">🏠</button>
+    <div class="room-chip">
+      <span id="room-step">방 1 / 3</span>
+      <strong id="room-name">과자 정원</strong>
+    </div>
+    <button id="btn-mute" class="icon-btn mute-btn" type="button" aria-label="소리 끄기" aria-pressed="false">🔊</button>
+  </header>
+  <div class="stage-wrap">
+    <p class="goal-line"><span class="goal-label">목표</span><span id="goal-text"></span></p>
+    <div class="stage" id="stage">
+      <img id="room-img" src="assets/room-garden.jpg" alt="과자 정원 그림" draggable="false">
+      <div id="hotspots"></div>
+    </div>
+    <p class="stage-tip">반짝이는 곳을 눌러 살펴보세요!</p>
+  </div>
+  <footer class="game-bottom">
+    <button id="btn-hint" class="pill-btn hint-btn" type="button">💡 힌트</button>
+    <button id="btn-bag" class="pill-btn bag-btn" type="button">🎒 주머니 <span id="bag-count" class="count-badge">0</span></button>
+    <div class="timer" aria-label="걸린 시간"><span aria-hidden="true">⏱</span> <span id="timer-text">00:00</span></div>
+  </footer>
+</section>
+
+<!-- ═══════════ 클리어 화면 ═══════════ -->
+<section id="screen-clear" class="screen" aria-label="탈출 축하 화면" hidden>
+  <div class="clear-confetti" id="confetti" aria-hidden="true"></div>
+  <div class="clear-hero">
+    <img class="clear-img" src="assets/clear.jpg" alt="축하 색종이가 날리는 과자 집 마당으로 걸어 나오는 모습">
+  </div>
+  <div class="clear-card">
+    <p class="clear-kicker">🎉 탈출 성공!</p>
+    <h2 id="clear-title">환상의 딸기 마카롱 탐정</h2>
+    <p id="clear-sub">딸기 마카롱 코스 · 쉬움</p>
+    <div class="stars" id="clear-stars" aria-live="polite"></div>
+    <div class="stats">
+      <div><span>걸린 시간</span><b id="clear-time">00:00</b></div>
+      <div><span>사용한 힌트</span><b id="clear-hints">0개</b></div>
+      <div><span>탈출 횟수</span><b id="clear-count">1회</b></div>
+    </div>
+    <p class="new-record" id="clear-record" hidden>🏅 새 최고 기록!</p>
+    <div class="clear-btns">
+      <button id="btn-again" class="btn-primary" type="button">🔁 다시 하기</button>
+      <button id="btn-other" class="btn-ghost" type="button">🍰 다른 난이도 도전</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 모달 ═══════════ -->
+<div id="modal-root" class="modal-root" hidden>
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="sheet-head">
+      <h3 id="modal-title"></h3>
+      <button class="modal-x" id="modal-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ════════════════════════════════════════════════
+   1. 게임 데이터 — 난이도별 방·핫스팟·퍼즐·힌트
+   ════════════════════════════════════════════════ */
+const GAME = {
+  easy: {
+    id: 'easy', level: '쉬움', name: '딸기 마카롱 코스', emoji: '🍓', tone: 'pink',
+    tag: '초1~3 추천 · 가벼운 퍼즐 3개', trail: '딸기 마카롱 탐정',
+    rooms: [
+      {
+        id: 'garden', name: '과자 정원', img: 'assets/room-garden.jpg',
+        goal: '초코 문을 열고 과자 집으로 들어가요!',
+        hints: [
+          '반짝이는 곳을 눌러 마당을 살펴봐. 딸기 화단에서 딸기가 몇 개인지 세어 보렴!',
+          '딸기는 4개! 초코 문에서 숫자 4를 누르면 문이 열려.'
+        ],
+        hotspots: [
+          { id: 'strawberry', x: 11, y: 83, icon: '🍓', label: '딸기 화단', type: 'clue', title: '딸기 화단', note: '딸기 4개',
+            html: '<div class="big-row">🍓 🍓 🍓 🍓</div><p>딸기 화단에 <b>딸기가 4개</b> 열려 있어요. 냠냠!</p>' },
+          { id: 'tree', x: 81, y: 36, icon: '🍭', label: '막대사탕 나무', type: 'clue', title: '막대사탕 나무', note: '막대사탕 3개',
+            html: '<div class="big-row">🍭 🍭 🍭</div><p>나뭇가지에 <b>막대사탕이 3개</b> 달려 있어요.</p>' },
+          { id: 'cookie', x: 88, y: 63, icon: '🍪', label: '쿠키 덤불', type: 'clue', title: '쿠키 덤불', note: '쿠키 2개',
+            html: '<div class="big-row">🍪 🍪</div><p>덤불에 <b>쿠키가 2개</b> 열려 있어요.</p>' },
+          { id: 'mailbox', x: 71, y: 75, icon: '📮', label: '우체통', type: 'clue', title: '우체통', note: '초대장',
+            html: '<div class="note-card">“어서 와요! 과자 집에 놀러 온 걸 환영해~”</div><p>우체통에 초대장이 꽂혀 있어요.</p>' },
+          { id: 'house', x: 40, y: 50, icon: '🏠', label: '과자 집 문', type: 'clue', title: '과자 집 문', note: '',
+            html: '<p>과자 집 문은 굳게 닫혀 있어요. 먼저 마당의 <b>초코 문</b>을 열어야 해요!</p>' },
+          { id: 'gate', x: 48, y: 78, icon: '🚪', label: '초코 문', type: 'lock', title: '초코 문',
+            kind: 'digits', len: 1, code: '4',
+            intro: '<p>문 옆에 쪽지가 붙어 있어요.</p><div class="note-card">“초코 문은 마당에서 <b>제일 많은 간식</b>의 개수를 누르면 열려!”</div>',
+            success: '초코 문이 활짝 열렸어요!', onSolve: 'next', gotoMsg: '컵케이크 주방으로 들어가요 →',
+            wrongMsg: '앗, 다른 숫자야! 마당의 간식 수를 다시 세어 봐.' }
+        ]
+      },
+      {
+        id: 'kitchen', name: '컵케이크 주방', img: 'assets/room-kitchen.jpg',
+        goal: '오븐을 열고 주방 문으로 나가요!',
+        hints: [
+          '레시피 북을 눌러 컵케이크를 만드는 순서를 확인해 봐.',
+          '순서는 우유 → 달걀 → 딸기! 오븐의 재료 버튼을 그 순서대로 누르면 돼.'
+        ],
+        hotspots: [
+          { id: 'recipe', x: 8, y: 78, icon: '📖', label: '레시피 북', type: 'clue', title: '레시피 북', note: '컵케이크 순서: 우유→달걀→딸기',
+            html: '<div class="big-row">🥛 → 🥚 → 🍓</div><div class="note-card">“컵케이크 반죽은 이 순서로 넣는대요!”</div>' },
+          { id: 'pots', x: 65, y: 52, icon: '🍳', label: '냄비 선반', type: 'clue', title: '냄비 선반', note: '',
+            html: '<p>냄비와 뒤집개가 반짝반짝 정리되어 있어요. 지금은 쓸 일이 없나 봐요.</p>' },
+          { id: 'cupcakes', x: 76, y: 75, icon: '🧁', label: '컵케이크 접시', type: 'clue', title: '컵케이크 접시', note: '',
+            html: '<p>방금 구운 컵케이크 냄새가 솔솔~ 아이스크림처럼 달콤해요!</p>' },
+          { id: 'oven', x: 45, y: 68, icon: '🔥', label: '핑크 오븐', type: 'lock', title: '핑크 오븐',
+            kind: 'seq', answer: ['milk', 'egg', 'strawberry'],
+            options: [
+              { id: 'milk', emoji: '🥛', label: '우유' },
+              { id: 'egg', emoji: '🥚', label: '달걀' },
+              { id: 'strawberry', emoji: '🍓', label: '딸기' },
+              { id: 'honey', emoji: '🍯', label: '꿀' }
+            ],
+            prompt: '오븐에 자물쇠가 걸려 있어요. 레시피 순서대로 재료를 눌러 보세요!',
+            seqHint: '누른 순서가 맞아야 오븐이 열려요.',
+            intro: '<div class="note-card">“레시피 순서대로 재료를 넣어야 열려!”</div>',
+            success: '오븐이 활짝 열리고, 안에서 반짝이는 열쇠가 나왔어요!',
+            reward: { id: 'key-macaron', emoji: '🗝️', name: '마카롱 열쇠', desc: '주방 문을 열 수 있어요!' },
+            onSolve: 'reward', wrongMsg: '앗, 순서가 달라! 레시피 북을 다시 살펴보자.' },
+          { id: 'door', x: 15, y: 45, icon: '🚪', label: '주방 문', type: 'lock', title: '주방 문',
+            kind: 'key', needs: 'key-macaron', needName: '마카롱 열쇠',
+            noKey: '문에 쿠키 모양 자물쇠가 걸려 있어요. 어딘가에 열쇠가 있을 텐데…',
+            keyBtn: '🔑 마카롱 열쇠로 열기',
+            success: '주방 문이 열렸어요!', onSolve: 'next', gotoMsg: '마카롱 다락방으로 올라가요 →' }
+        ]
+      },
+      {
+        id: 'attic', name: '마카롱 다락방', img: 'assets/room-attic.jpg',
+        goal: '색깔 마카롱 비밀번호를 풀어 탈출 문을 열어요!',
+        hints: [
+          '마카롱 선반에서 문 비밀번호를 확인하고, 보물 상자에서 과일마다 어떤 색인지 봐.',
+          '비밀번호는 딸기 → 레몬 → 블루베리 순서! 분홍 → 노랑 → 보라를 누르면 돼.'
+        ],
+        hotspots: [
+          { id: 'window', x: 50, y: 33, icon: '🌙', label: '동그란 창문', type: 'clue', title: '동그란 창문', note: '',
+            html: '<p>별이 반짝이는 밤하늘! 저 문만 열면 밖으로 나갈 수 있어요.</p>' },
+          { id: 'shelf', x: 87, y: 50, icon: '🧁', label: '마카롱 선반', type: 'clue', title: '마카롱 선반', note: '문 비밀번호: 딸기→레몬→블루베리',
+            html: '<div class="note-card">“탈출 문 비밀번호: 🍓 딸기 → 🍋 레몬 → 🫐 블루베리”</div><p>선반 위 마카롱이 반짝반짝!</p>' },
+          { id: 'chalk', x: 68, y: 58, icon: '🖍️', label: '작은 칠판', type: 'clue', title: '작은 칠판', note: '',
+            html: '<p>알쏭달쏭한 그림이 그려져 있어요. 지금은 필요 없나 봐요.</p>' },
+          { id: 'chest', x: 45, y: 70, icon: '💎', label: '보물 상자', type: 'clue', title: '보물 상자', note: '색깔표: 딸기=분홍, 레몬=노랑, 블루베리=보라',
+            html: '<p>보물 상자 안에 색깔 마카롱이 들어 있어요.</p><ul class="legend"><li>🍓 딸기 = <b>분홍</b> 마카롱</li><li>🍋 레몬 = <b>노랑</b> 마카롱</li><li>🫐 블루베리 = <b>보라</b> 마카롱</li><li>🥝 키위 = <b>민트</b> 마카롱</li></ul>' },
+          { id: 'exit', x: 12, y: 52, icon: '🚪', label: '탈출 문', type: 'lock', title: '마카롱 탈출 문',
+            kind: 'seq', answer: ['pink', 'yellow', 'purple'],
+            options: [
+              { id: 'pink', swatch: '#FF9DBE', label: '분홍' },
+              { id: 'yellow', swatch: '#FFD65C', label: '노랑' },
+              { id: 'purple', swatch: '#B49BEE', label: '보라' },
+              { id: 'mint', swatch: '#9BE3C4', label: '민트' }
+            ],
+            prompt: '문에 하트 자물쇠가 걸려 있어요. 비밀번호 순서대로 색깔 마카롱을 눌러 보세요!',
+            seqHint: '색깔 버튼을 차례로 누르면 돼요.',
+            intro: '<div class="note-card">“색깔 마카롱 버튼을 비밀번호 순서대로 눌러!”</div>',
+            success: '탈출 문이 활짝 열렸어요! 별빛 속으로 나가요!', onSolve: 'final',
+            wrongMsg: '앗, 색깔 순서가 달라! 비밀번호를 다시 확인해 봐.' }
+        ]
+      }
+    ]
+  },
+
+  normal: {
+    id: 'normal', level: '보통', name: '초코 쿠키 코스', emoji: '🍪', tone: 'choco',
+    tag: '초3~고학년 추천 · 단서 조합 퍼즐 3개', trail: '초코 쿠키 탐정',
+    rooms: [
+      {
+        id: 'garden', name: '과자 정원', img: 'assets/room-garden.jpg',
+        goal: '딸기·쿠키·막대사탕의 개수로 초코 문 3자리 암호를 풀어요!',
+        hints: [
+          '딸기 화단, 쿠키 덤불, 막대사탕 나무에서 각각 몇 개인지 세어 봐.',
+          '🍓 7개, 🍪 4개, 🍭 3개! 7−4=3, 4+3=7, 7−3=4 → 암호는 374야.'
+        ],
+        hotspots: [
+          { id: 'strawberry', x: 11, y: 83, icon: '🍓', label: '딸기 화단', type: 'clue', title: '딸기 화단', note: '🍓 7개',
+            html: '<div class="big-row">🍓🍓🍓🍓🍓🍓🍓</div><p>딸기가 <b>7개</b> 열려 있어요!</p>' },
+          { id: 'cookie', x: 88, y: 63, icon: '🍪', label: '쿠키 덤불', type: 'clue', title: '쿠키 덤불', note: '🍪 4개',
+            html: '<div class="big-row">🍪🍪🍪🍪</div><p>쿠키가 <b>4개</b> 열려 있어요!</p>' },
+          { id: 'tree', x: 81, y: 36, icon: '🍭', label: '막대사탕 나무', type: 'clue', title: '막대사탕 나무', note: '🍭 3개',
+            html: '<div class="big-row">🍭🍭🍭</div><p>막대사탕이 <b>3개</b> 달려 있어요!</p>' },
+          { id: 'well', x: 64, y: 56, icon: '🪣', label: '돌 우물', type: 'clue', title: '돌 우물', note: '',
+            html: '<p>우물 안에서 반짝이는 사탕이 보여요. 하지만 지금은 필요 없어요.</p>' },
+          { id: 'mailbox', x: 71, y: 75, icon: '📮', label: '우체통', type: 'clue', title: '우체통', note: '',
+            html: '<div class="note-card">“계산이 끝나면 한 글자씩 천천히 눌러!”</div>' },
+          { id: 'gate', x: 48, y: 78, icon: '🚪', label: '초코 문', type: 'lock', title: '초코 문',
+            kind: 'digits', len: 3, code: '374',
+            intro: '<p>문에 3자리 자물쇠가 걸려 있어요.</p><div class="note-card">“1번째 = 🍓 − 🍪<br>2번째 = 🍪 + 🍭<br>3번째 = 🍓 − 🍭”</div><p class="small">과일과 간식의 개수를 먼저 찾아야 해요.</p>',
+            success: '초코 문이 열렸어요!', onSolve: 'next', gotoMsg: '컵케이크 주방으로 들어가요 →',
+            wrongMsg: '앗, 비밀번호가 아니야! 계산을 다시 해 보자.' }
+        ]
+      },
+      {
+        id: 'kitchen', name: '컵케이크 주방', img: 'assets/room-kitchen.jpg',
+        goal: '레시피 순서대로 재료 개수를 모아 오븐 4자리 암호를 풀어요!',
+        hints: [
+          '레시피 북에서 순서를 확인하고, 달걀·밀가루·우유·설탕의 개수를 하나씩 찾아봐.',
+          '달걀 6, 밀가루 4, 우유 2, 설탕은 6÷2+1=4! 순서대로 누르면 6424야.'
+        ],
+        hotspots: [
+          { id: 'recipe', x: 8, y: 78, icon: '📖', label: '레시피 북', type: 'clue', title: '레시피 북', note: '순서: 달걀→밀가루→우유→설탕',
+            html: '<div class="note-card">“컵케이크 순서: 🥚 달걀 → 🌾 밀가루 → 🥛 우유 → 🍬 설탕”</div><p>재료 개수를 순서대로 누르면 오븐이 열린대요!</p>' },
+          { id: 'eggmilk', x: 78, y: 56, icon: '🥚', label: '달걀 바구니와 우유병', type: 'clue', title: '달걀 바구니와 우유병', note: '🥚 달걀 6개 · 🥛 우유 2병',
+            html: '<div class="big-row">🥚🥚🥚🥚🥚🥚</div><p>달걀이 <b>6개</b>!</p><div class="big-row">🥛🥛</div><p>우유는 <b>2병</b>!</p>' },
+          { id: 'jars', x: 92, y: 65, icon: '🌾', label: '재료 항아리', type: 'clue', title: '재료 항아리', note: '🌾 밀가루 4봉지 · 설탕 = 달걀÷2+1',
+            html: '<div class="big-row">🌾🌾🌾🌾</div><p>밀가루가 <b>4봉지</b>!</p><div class="note-card">“설탕의 개수 = 달걀의 수 ÷ 2 + 1”</div>' },
+          { id: 'oven', x: 45, y: 68, icon: '🔥', label: '핑크 오븐', type: 'lock', title: '핑크 오븐',
+            kind: 'digits', len: 4, code: '6424',
+            intro: '<p>오븐에 4자리 자물쇠가 걸려 있어요.</p><div class="note-card">“레시피 순서대로, 재료의 개수를 한 자리씩 눌러!”</div>',
+            success: '오븐이 열리며 반짝이는 열쇠가 나왔어요!',
+            reward: { id: 'key-attic', emoji: '🗝️', name: '다락방 열쇠', desc: '주방 문을 열 수 있어요!' },
+            onSolve: 'reward', wrongMsg: '앗, 비밀번호가 아니야! 순서와 개수를 다시 확인해 봐.' },
+          { id: 'door', x: 15, y: 45, icon: '🚪', label: '주방 문', type: 'lock', title: '주방 문',
+            kind: 'key', needs: 'key-attic', needName: '다락방 열쇠',
+            noKey: '문에 쿠키 모양 자물쇠가 걸려 있어요. 오븐 안에서 열쇠를 찾아야 해요!',
+            keyBtn: '🔑 다락방 열쇠로 열기',
+            success: '주방 문이 열렸어요!', onSolve: 'next', gotoMsg: '마카롱 다락방으로 올라가요 →' }
+        ]
+      },
+      {
+        id: 'attic', name: '마카롱 다락방', img: 'assets/room-attic.jpg',
+        goal: '마카롱 색깔 암호를 풀어 탈출 문을 열어요!',
+        hints: [
+          '문에 적힌 과일 순서와 선반의 색깔표를 맞춰 보고, 칠판의 쪽지도 잊지 마.',
+          '칠판 쪽지처럼 오른쪽부터 읽으면 🍓🥝🍇🍋 → 분홍, 민트, 보라, 노랑이야.'
+        ],
+        hotspots: [
+          { id: 'window', x: 50, y: 33, icon: '🌙', label: '동그란 창문', type: 'clue', title: '동그란 창문', note: '',
+            html: '<p>별빛이 쏟아져요. 밖은 벌써 밤이에요.</p>' },
+          { id: 'shelf', x: 87, y: 50, icon: '🧁', label: '마카롱 선반', type: 'clue', title: '마카롱 선반', note: '색깔표: 🍓분홍 🍋노랑 🥝민트 🍇보라',
+            html: '<p>선반에 색깔표가 붙어 있어요.</p><ul class="legend"><li>🍓 = <b>분홍</b> 마카롱</li><li>🍋 = <b>노랑</b> 마카롱</li><li>🥝 = <b>민트</b> 마카롱</li><li>🍇 = <b>보라</b> 마카롱</li></ul>' },
+          { id: 'chalk', x: 68, y: 58, icon: '📝', label: '작은 칠판', type: 'clue', title: '작은 칠판', note: '비밀번호는 오른쪽부터 읽기!',
+            html: '<div class="note-card">“비밀번호는 <b>오른쪽부터</b> 읽어야 열린다!”</div>' },
+          { id: 'chest', x: 45, y: 70, icon: '💎', label: '보물 상자', type: 'clue', title: '보물 상자', note: '',
+            html: '<p>보물 상자에 마카롱이 가득! 문을 열면 마음껏 먹어도 된대요.</p>' },
+          { id: 'exit', x: 12, y: 52, icon: '🚪', label: '탈출 문', type: 'lock', title: '마카롱 탈출 문',
+            kind: 'seq', answer: ['pink', 'mint', 'purple', 'yellow'],
+            options: [
+              { id: 'pink', swatch: '#FF9DBE', label: '분홍' },
+              { id: 'yellow', swatch: '#FFD65C', label: '노랑' },
+              { id: 'mint', swatch: '#9BE3C4', label: '민트' },
+              { id: 'purple', swatch: '#B49BEE', label: '보라' }
+            ],
+            prompt: '색깔 마카롱 버튼을 비밀번호 순서대로 눌러 보세요!',
+            seqHint: '한 번 누른 버튼은 되돌릴 수 없어요. 천천히!',
+            intro: '<p>하트 자물쇠에 과일 그림 4개가 새겨져 있어요.</p><div class="big-row">🍋 🍇 🥝 🍓</div>',
+            success: '탈출 문이 활짝 열렸어요! 별빛 속으로 나가요!', onSolve: 'final',
+            wrongMsg: '앗, 순서가 달라! 색깔표와 칠판 쪽지를 다시 봐.' }
+        ]
+      }
+    ]
+  },
+
+  hard: {
+    id: 'hard', level: '어려움', name: '캐러멜 트러플 코스', emoji: '🍫', tone: 'caramel',
+    tag: '엄마·아빠 도전 · 꼬아 놓은 논리 퍼즐 3개', trail: '캐러멜 트러플 마스터',
+    rooms: [
+      {
+        id: 'garden', name: '과자 정원', img: 'assets/room-garden.jpg',
+        goal: '네 가지 사탕 수를 계산해 4자리 초코 문 암호를 풀어요!',
+        hints: [
+          '막대사탕 나무, 우물, 쿠키 덤불, 딸기 화단에서 사탕 수를 하나씩 구해 봐.',
+          '막대 7(4+3), 젤리 9(7×2−5), 초코볼 5(9−4), 민트 4. 우체통 쪽지대로 맨 앞뒤를 바꾸면 4957!'
+        ],
+        hotspots: [
+          { id: 'tree', x: 81, y: 36, icon: '🍭', label: '막대사탕 나무', type: 'clue', title: '막대사탕 나무', note: '막대사탕 = 민트 + 3',
+            html: '<p>나뭇가지에 막대사탕이 주렁주렁!</p><div class="note-card">“막대사탕은 민트사탕보다 3개 많아!”</div>' },
+          { id: 'well', x: 64, y: 56, icon: '🪣', label: '돌 우물', type: 'clue', title: '돌 우물', note: '민트사탕 4개',
+            html: '<div class="big-row">🍬🍬🍬🍬</div><p>우물가 사탕 단지에 민트사탕이 <b>4개</b>!</p>' },
+          { id: 'cookie', x: 88, y: 63, icon: '🍪', label: '쿠키 덤불', type: 'clue', title: '쿠키 덤불', note: '젤리사탕 = 막대×2 − 5',
+            html: '<p>덤불 사이에 젤리사탕이 숨어 있어요.</p><div class="note-card">“젤리사탕은 막대사탕의 2배에서 5를 뺀 수야.”</div>' },
+          { id: 'strawberry', x: 11, y: 83, icon: '🍫', label: '딸기 화단', type: 'clue', title: '딸기 화단', note: '초코볼 = 젤리 − 민트',
+            html: '<p>딸기 사이에 초코볼이 굴러다녀요.</p><div class="note-card">“초코볼은 젤리사탕과 민트사탕의 차이야.”</div>' },
+          { id: 'mailbox', x: 71, y: 75, icon: '📮', label: '우체통', type: 'clue', title: '우체통', note: '암호 순서: 막대→젤리→초코볼→민트, 맨 앞뒤 바꾸기!',
+            html: '<div class="note-card">“초코문 암호는 4자리.<br>순서는 <b>막대 → 젤리 → 초코볼 → 민트</b>.<br>단, 누를 때는 <b>맨 앞자리와 맨 뒷자리를 바꿔서</b>!”</div>' },
+          { id: 'gate', x: 48, y: 78, icon: '🚪', label: '초코 문', type: 'lock', title: '초코 문',
+            kind: 'digits', len: 4, code: '4957',
+            intro: '<p>4자리 자물쇠가 달린 초코 문이에요.</p><div class="note-card">“네 사탕의 수를 <b>막대 → 젤리 → 초코볼 → 민트</b> 순서로!”</div><p class="small">…그냥 누르면 안 될지도? 우체통을 확인해 봐요.</p>',
+            success: '초코 문이 열렸어요!', onSolve: 'next', gotoMsg: '컵케이크 주방으로 들어가요 →',
+            wrongMsg: '앗, 비밀번호가 아니야! 계산과 순서를 다시 확인해 봐.' }
+        ]
+      },
+      {
+        id: 'kitchen', name: '컵케이크 주방', img: 'assets/room-kitchen.jpg',
+        goal: '찢어진 레시피의 순서를 밝혀 오븐 4자리 암호를 풀어요!',
+        hints: [
+          '세 단서로 밀가루·설탕·달걀·우유의 순서를 정하고, 오븐의 번호표로 숫자를 만들어.',
+          '우유가 4번, 설탕은 밀가루 바로 다음, 달걀은 그 사이 → 밀가루1 설탕2 달걀3 우유4. 번호표 7·3·9·2 → 7392!'
+        ],
+        hotspots: [
+          { id: 'recipe', x: 8, y: 78, icon: '📖', label: '레시피 북', type: 'clue', title: '레시피 북', note: '찢어진 레시피: ①밀가루 → ②설탕 → ③? → ④?',
+            html: '<p>레시피 북의 페이지가 찢어져 있어요.</p><div class="note-card">“① 🌾 밀가루 → ② 🍬 설탕 → ③ ❓ → ④ ❓”</div><p class="small">남은 재료는 🥚 달걀과 🥛 우유. 단서로 순서를 완성해요!</p>' },
+          { id: 'utensils', x: 42, y: 38, icon: '🥄', label: '벽걸이 도구', type: 'clue', title: '벽걸이 도구', note: '달걀은 밀가루 뒤, 우유 앞',
+            html: '<p>거품기 옆에 쪽지가 끼워져 있어요.</p><div class="note-card">“달걀은 밀가루보다 뒤에, 우유보다 앞에 넣어.”</div>' },
+          { id: 'eggmilk', x: 78, y: 56, icon: '🥚', label: '달걀 바구니와 우유병', type: 'clue', title: '달걀 바구니와 우유병', note: '설탕은 밀가루 바로 다음',
+            html: '<p>달걀 바구니 옆에 쪽지가 있어요.</p><div class="note-card">“설탕은 밀가루 바로 다음에 넣어.”</div>' },
+          { id: 'jars', x: 92, y: 65, icon: '🌾', label: '재료 항아리', type: 'clue', title: '재료 항아리', note: '우유는 맨 마지막 (4번)',
+            html: '<div class="note-card">“우유는 맨 마지막에 넣어.”</div><p>밀가루 항아리가 묵직해요.</p>' },
+          { id: 'oven', x: 45, y: 68, icon: '🔥', label: '핑크 오븐', type: 'lock', title: '핑크 오븐',
+            kind: 'digits', len: 4, code: '7392',
+            intro: '<p>오븐 문에 재료 번호표가 붙어 있어요.</p><div class="note-card">“🌾 밀가루 = 7 · 🍬 설탕 = 3 · 🥚 달걀 = 9 · 🥛 우유 = 2”</div><p class="small">완성한 레시피 순서대로 4자리를 눌러요!</p>',
+            success: '오븐이 열리며 반짝이는 열쇠가 나왔어요!',
+            reward: { id: 'key-attic', emoji: '🗝️', name: '다락방 열쇠', desc: '주방 문을 열 수 있어요!' },
+            onSolve: 'reward', wrongMsg: '앗, 비밀번호가 아니야! 재료 순서와 번호표를 다시 봐.' },
+          { id: 'door', x: 15, y: 45, icon: '🚪', label: '주방 문', type: 'lock', title: '주방 문',
+            kind: 'key', needs: 'key-attic', needName: '다락방 열쇠',
+            noKey: '문에 쿠키 모양 자물쇠가 걸려 있어요. 오븐 안에서 열쇠를 찾아야 해요!',
+            keyBtn: '🔑 다락방 열쇠로 열기',
+            success: '주방 문이 열렸어요!', onSolve: 'next', gotoMsg: '마카롱 다락방으로 올라가요 →' }
+        ]
+      },
+      {
+        id: 'attic', name: '마카롱 다락방', img: 'assets/room-attic.jpg',
+        goal: '칠판의 식을 풀어 탈출 문의 4자리 열쇠를 만들어요!',
+        hints: [
+          '칠판의 식을 차례로 풀어 봐. 먼저 🌟 하나가 얼마인지 알 수 있어.',
+          '🌟 4, 💗 11−4=7, 💎 7−2=5, 🔺 10−4=6 → 💎🌟🔺💗 = 5467!'
+        ],
+        hotspots: [
+          { id: 'window', x: 50, y: 33, icon: '🌙', label: '동그란 창문', type: 'clue', title: '동그란 창문', note: '',
+            html: '<p>별빛이 쏟아져요. 밖은 벌써 밤이에요.</p>' },
+          { id: 'shelf', x: 87, y: 50, icon: '🧁', label: '마카롱 선반', type: 'clue', title: '마카롱 선반', note: '',
+            html: '<p>마카롱이 색깔별로 줄지어 있어요. 지금은 수수께끼가 먼저!</p>' },
+          { id: 'chalk', x: 68, y: 58, icon: '📝', label: '작은 칠판', type: 'clue', title: '작은 칠판', note: '칠판 식: 🌟+🌟=8, 💗+🌟=11, 💗−💎=2, 🔺+🌟=10',
+            html: '<div class="note-card equation-list"><div>🌟 + 🌟 = 8</div><div>💗 + 🌟 = 11</div><div>💗 − 💎 = 2</div><div>🔺 + 🌟 = 10</div></div><p class="small">기호마다 숫자가 하나씩 들어 있어요.</p>' },
+          { id: 'chest', x: 45, y: 70, icon: '💎', label: '보물 상자', type: 'clue', title: '보물 상자', note: '',
+            html: '<p>반짝이는 캐러멜 트러플이 가득! 문을 열면 먹어도 된대요.</p>' },
+          { id: 'exit', x: 12, y: 52, icon: '🚪', label: '탈출 문', type: 'lock', title: '마카롱 탈출 문',
+            kind: 'digits', len: 4, code: '5467',
+            intro: '<p>문의 하트 자물쇠에 기호가 새겨져 있어요.</p><div class="big-row">💎 🌟 🔺 💗</div><p>기호가 뜻하는 숫자를 순서대로 누르면 열려요!</p>',
+            success: '탈출 문이 활짝 열렸어요! 별빛 속으로 나가요!', onSolve: 'final',
+            wrongMsg: '앗, 비밀번호가 아니야! 칠판의 식을 다시 풀어 봐.' }
+        ]
+      }
+    ]
+  }
+};
+const DIFF_ORDER = ['easy', 'normal', 'hard'];
+
+/* ════════════════════════════════════════════════
+   2. 저장소 (난이도별 개별 키 · 덮어쓰기 주의)
+   ════════════════════════════════════════════════ */
+const KEY_RECORD = 'hg.record.';
+const KEY_SAVE = 'hg.save.';
+const KEY_MUTED = 'hg.muted';
+
+function readLS(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+function writeLS(key, val){ try{ localStorage.setItem(key, val); return true; }catch(e){ return false; } }
+function removeLS(key){ try{ localStorage.removeItem(key); }catch(e){} }
+
+function loadRecord(diff){
+  try{
+    const r = JSON.parse(readLS(KEY_RECORD + diff) || 'null');
+    if(r && typeof r === 'object' && typeof r.clears === 'number' && typeof r.bestStars === 'number' && typeof r.bestTime === 'number'){
+      return { clears: r.clears, bestStars: r.bestStars, bestTime: r.bestTime, bestHints: r.bestHints || 0, lastAt: r.lastAt || 0 };
+    }
+  }catch(e){}
+  return null;
+}
+function saveRecord(diff, rec){ writeLS(KEY_RECORD + diff, JSON.stringify(rec)); }
+
+function loadSave(diff){
+  try{
+    const d = JSON.parse(readLS(KEY_SAVE + diff) || 'null');
+    if(!d || typeof d !== 'object') return null;
+    const rooms = GAME[diff].rooms;
+    if(typeof d.room !== 'number' || d.room < 0 || d.room >= rooms.length) return null;
+    if(!d.solved || typeof d.solved !== 'object') return null;
+    return {
+      room: d.room,
+      solved: d.solved,
+      notes: Array.isArray(d.notes) ? d.notes : [],
+      inventory: Array.isArray(d.inventory) ? d.inventory : [],
+      hintsUsed: typeof d.hintsUsed === 'number' ? d.hintsUsed : 0,
+      hintsOpen: (d.hintsOpen && typeof d.hintsOpen === 'object') ? d.hintsOpen : {},
+      wrong: typeof d.wrong === 'number' ? d.wrong : 0,
+      elapsed: typeof d.elapsed === 'number' ? d.elapsed : 0
+    };
+  }catch(e){ return null; }
+}
+
+/* ════════════════════════════════════════════════
+   3. 소리 (Web Audio API · AudioContext 존재 체크)
+   ════════════════════════════════════════════════ */
+const Sound = (function(){
+  let ctx = null;
+  let muted = readLS(KEY_MUTED) === '1';
+  const NOTES = {
+    tap:     [[660, 0, .07]],
+    pickup:  [[523, 0, .12], [784, .09, .18]],
+    correct: [[523, 0, .12], [659, .1, .12], [784, .2, .12], [1047, .3, .3]],
+    wrong:   [[220, 0, .14, 'triangle'], [175, .13, .22, 'triangle']],
+    unlock:  [[392, 0, .12], [523, .09, .12], [659, .18, .12], [880, .27, .3]],
+    clear:   [[523, 0, .14], [659, .14, .14], [784, .28, .14], [1047, .42, .2], [784, .62, .12], [1047, .74, .18], [1319, .92, .5]]
+  };
+  function getCtx(){
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    if(!ctx){
+      try{ ctx = new C(); }catch(e){ return null; }
+    }
+    if(ctx.state === 'suspended'){ try{ ctx.resume(); }catch(e){} }
+    return ctx;
+  }
+  function tone(c, freq, start, dur, type, gain){
+    try{
+      const t0 = c.currentTime + start;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gain || 0.11, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.06);
+    }catch(e){}
+  }
+  return {
+    play: function(name){
+      if(muted) return;
+      const pat = NOTES[name];
+      if(!pat) return;
+      const c = getCtx();
+      if(!c) return;
+      for(let i = 0; i < pat.length; i++){
+        const p = pat[i];
+        tone(c, p[0], p[1], p[2], p[3] || 'sine', name === 'wrong' ? 0.09 : 0.1);
+      }
+    },
+    isMuted: function(){ return muted; },
+    toggle: function(){
+      muted = !muted;
+      writeLS(KEY_MUTED, muted ? '1' : '0');
+      return muted;
+    }
+  };
+})();
+
+/* ════════════════════════════════════════════════
+   4. 유틸 · 상태
+   ════════════════════════════════════════════════ */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+let state = null;     // 진행 중인 게임 상태
+let baseElapsed = 0;  // 초
+let segStart = null;  // ms
+let timerId = null;
+
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function starText(n){ n = Math.max(0, Math.min(3, n || 0)); return '★'.repeat(n) + '☆'.repeat(3 - n); }
+function elapsedSec(){
+  if(!state) return 0;
+  return baseElapsed + (segStart ? Math.floor((Date.now() - segStart) / 1000) : 0);
+}
+function refreshTimer(){
+  if(!state) return;
+  const t = $('#timer-text');
+  if(t) t.textContent = fmtTime(elapsedSec());
+}
+function pauseTimer(){
+  if(segStart !== null){
+    baseElapsed = elapsedSec();
+    segStart = null;
+    if(state) state.elapsed = baseElapsed;
+  }
+}
+function resumeTimer(){
+  if(!state || segStart !== null) return;
+  baseElapsed = state.elapsed || 0;
+  segStart = Date.now();
+  if(!timerId) timerId = setInterval(refreshTimer, 500);
+}
+function stopTimer(){
+  pauseTimer();
+  if(timerId){ clearInterval(timerId); timerId = null; }
+}
+
+function persist(){
+  if(!state) return;
+  // 지금까지 흐른 시간을 확정하고 타이머 구간을 이 지점부터 다시 시작한다
+  const e = elapsedSec();
+  state.elapsed = e;
+  baseElapsed = e;
+  if(segStart !== null) segStart = Date.now();
+  writeLS(KEY_SAVE + state.diff, JSON.stringify({
+    room: state.room, solved: state.solved, notes: state.notes,
+    inventory: state.inventory, hintsUsed: state.hintsUsed,
+    hintsOpen: state.hintsOpen, wrong: state.wrong,
+    elapsed: state.elapsed, savedAt: Date.now()
+  }));
+}
+
+function uidOf(roomId, hs){ return roomId + ':' + hs.id; }
+function findHotspot(uid){
+  if(!state) return null;
+  const rooms = GAME[state.diff].rooms;
+  for(let r = 0; r < rooms.length; r++){
+    for(let i = 0; i < rooms[r].hotspots.length; i++){
+      if(uidOf(rooms[r].id, rooms[r].hotspots[i]) === uid) return { roomIdx: r, hs: rooms[r].hotspots[i] };
+    }
+  }
+  return null;
+}
+
+/* ════════════════════════════════════════════════
+   5. 화면 전환 · 홈
+   ════════════════════════════════════════════════ */
+function showScreen(name){
+  ['home', 'game', 'clear'].forEach(s => {
+    const el = document.getElementById('screen-' + s);
+    if(el) el.hidden = (s !== name);
+  });
+  document.body.dataset.screen = name;
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+
+function renderHome(){
+  if(timerId){ clearInterval(timerId); timerId = null; segStart = null; }
+  showScreen('home');
+  updateMuteButtons();
+  const list = $('#course-list');
+  list.innerHTML = '';
+  DIFF_ORDER.forEach(diff => {
+    const g = GAME[diff];
+    const rec = loadRecord(diff);
+    const save = loadSave(diff);
+    const wrap = document.createElement('div');
+    wrap.className = 'course course-' + g.tone;
+
+    const main = document.createElement('button');
+    main.type = 'button';
+    main.className = 'course-main';
+    main.dataset.diff = diff;
+    main.setAttribute('aria-label', g.name + ' ' + g.level + ' 시작하기');
+    const recLine = rec
+      ? '최고 ' + starText(rec.bestStars) + ' · ' + fmtTime(rec.bestTime) + ' · ' + rec.clears + '번 탈출'
+      : '아직 도전 전';
+    main.innerHTML =
+      '<span class="course-emoji" aria-hidden="true">' + g.emoji + '</span>' +
+      '<span class="course-info">' +
+        '<span class="course-name">' + g.name + '</span>' +
+        '<span class="course-line"><span class="course-level">' + g.level + '</span><span class="course-tag">' + g.tag + '</span></span>' +
+        '<span class="course-record">' + recLine + '</span>' +
+      '</span>' +
+      '<span class="course-go" aria-hidden="true">도전 →</span>';
+    main.addEventListener('click', () => { Sound.play('tap'); startNew(diff); });
+    wrap.appendChild(main);
+
+    if(save){
+      const rb = document.createElement('button');
+      rb.type = 'button';
+      rb.className = 'course-resume';
+      rb.innerHTML = '⏯ 이어서 하기 · 방 ' + (save.room + 1) + ' <span>(' + fmtTime(save.elapsed) + ' 진행)</span>';
+      rb.addEventListener('click', () => { Sound.play('tap'); startResume(diff, save); });
+      wrap.appendChild(rb);
+    }
+    list.appendChild(wrap);
+  });
+}
+
+function makeState(diff){
+  return { diff: diff, room: 0, solved: {}, notes: [], inventory: [], hintsUsed: 0, hintsOpen: {}, wrong: 0, elapsed: 0 };
+}
+function startNew(diff){
+  removeLS(KEY_SAVE + diff);
+  state = makeState(diff);
+  enterGame();
+}
+function startResume(diff, save){
+  state = {
+    diff: diff, room: save.room, solved: Object.assign({}, save.solved),
+    notes: save.notes.slice(), inventory: save.inventory.slice(),
+    hintsUsed: save.hintsUsed, hintsOpen: Object.assign({}, save.hintsOpen),
+    wrong: save.wrong, elapsed: save.elapsed
+  };
+  enterGame();
+}
+function enterGame(){
+  showScreen('game');
+  baseElapsed = state.elapsed || 0;
+  segStart = Date.now();
+  if(timerId) clearInterval(timerId);
+  timerId = setInterval(refreshTimer, 500);
+  renderRoom();
+  refreshTimer();
+  updateMuteButtons();
+}
+
+/* ════════════════════════════════════════════════
+   6. 방 렌더링 · 핫스팟
+   ════════════════════════════════════════════════ */
+function renderRoom(){
+  const g = GAME[state.diff];
+  const room = g.rooms[state.room];
+  $('#room-step').textContent = '방 ' + (state.room + 1) + ' / ' + g.rooms.length;
+  $('#room-name').textContent = room.name;
+  $('#goal-text').textContent = room.goal;
+  const img = $('#room-img');
+  img.src = room.img;
+  img.alt = room.name + ' 그림';
+  const wrap = $('#hotspots');
+  wrap.innerHTML = '';
+  room.hotspots.forEach(hs => {
+    const uid = uidOf(room.id, hs);
+    const solved = !!state.solved[uid];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hotspot' + (solved ? ' solved' : '');
+    btn.style.left = hs.x + '%';
+    btn.style.top = hs.y + '%';
+    btn.dataset.uid = uid;
+    btn.setAttribute('aria-label', hs.label + (solved ? ' (확인함)' : ' 살펴보기'));
+    btn.innerHTML = '<span class="hs-icon" aria-hidden="true">' + hs.icon + '</span><span class="hs-check" aria-hidden="true">✓</span>';
+    btn.addEventListener('click', () => openHotspot(room, hs, uid));
+    wrap.appendChild(btn);
+  });
+  updateBag();
+  updateMuteButtons();
+}
+
+function refreshHotspot(uid){
+  const btn = document.querySelector('.hotspot[data-uid="' + uid + '"]');
+  if(!btn) return;
+  const hs = findHotspot(uid);
+  btn.classList.add('solved');
+  if(hs) btn.setAttribute('aria-label', hs.hs.label + ' (확인함)');
+}
+function updateBag(){
+  if(!state) return;
+  const n = state.inventory.length;
+  const el = $('#bag-count');
+  if(el) el.textContent = String(n);
+}
+
+function openHotspot(room, hs, uid){
+  Sound.play('tap');
+  if(hs.type === 'clue'){
+    const first = !state.solved[uid];
+    if(first){
+      state.solved[uid] = true;
+      if(hs.note && state.notes.indexOf(uid) === -1) state.notes.push(uid);
+      persist();
+      refreshHotspot(uid);
+      updateBag();
+      if(hs.note) Sound.play('pickup');
+    }
+    openClueModal(room, hs, uid, first);
+  } else if(hs.type === 'lock'){
+    openLockModal(room, hs, uid);
+  }
+}
+
+/* ════════════════════════════════════════════════
+   7. 모달 기초
+   ════════════════════════════════════════════════ */
+let modalOpenFlag = false;
+
+function zoomFrame(imgSrc, hs){
+  const z = 2.6;
+  // 핫스팟이 그림 가장자리에 있어도 빈 여백이 생기지 않도록 0~100%로 잘라 낸다
+  const clamp = (v) => Math.max(0, Math.min(100, v));
+  const px = clamp((z * hs.x - 50) / (z - 1));
+  const py = clamp((z * hs.y - 50) / (z - 1));
+  return '<div class="zoom-frame" role="img" aria-label="' + hs.label + ' 확대 그림" style="background-image:url(\'' + imgSrc + '\');background-size:' + (z * 100) + '% ' + (z * 100) + '%;background-position:' + px.toFixed(1) + '% ' + py.toFixed(1) + '%"></div>';
+}
+
+function openModal(title, html){
+  $('#modal-title').textContent = title;
+  const body = $('#modal-body');
+  body.onclick = null;
+  body.innerHTML = html;
+  body.scrollTop = 0;
+  const root = $('#modal-root');
+  root.hidden = false;
+  modalOpenFlag = true;
+  document.body.classList.add('modal-open');
+  try{ $('#modal-close').focus({ preventScroll: true }); }catch(e){}
+  return body;
+}
+function closeModal(){
+  const root = $('#modal-root');
+  if(root.hidden) return;
+  root.hidden = true;
+  modalOpenFlag = false;
+  document.body.classList.remove('modal-open');
+  $('#modal-body').onclick = null;
+}
+function shakeSheet(){
+  const sheet = $('#sheet');
+  sheet.classList.remove('shake');
+  void sheet.offsetWidth;
+  sheet.classList.add('shake');
+}
+
+/* ════════════════════════════════════════════════
+   8. 단서 모달 · 잠금 퍼즐 모달
+   ════════════════════════════════════════════════ */
+function openClueModal(room, hs, uid, first){
+  const savedTag = hs.note
+    ? '<p class="saved-tag">' + (first ? '📒 주머니 속 단서 메모에 저장했어요!' : '📒 주머니 속 단서 메모에 있어요.') + '</p>'
+    : '';
+  const html = zoomFrame(room.img, hs) +
+    '<div class="clue-body">' + hs.html + '</div>' + savedTag +
+    '<button type="button" class="btn-primary wide" id="clue-ok">확인</button>';
+  const body = openModal(hs.title, html);
+  const ok = $('#clue-ok', body);
+  if(ok) ok.addEventListener('click', () => { Sound.play('tap'); closeModal(); });
+}
+
+function openLockModal(room, hs, uid){
+  if(state.solved[uid]){
+    Sound.play('unlock');
+    showLockSuccess(room, hs, uid, false);
+    return;
+  }
+  const kind = hs.kind;
+  let html = zoomFrame(room.img, hs) + '<div class="lock-intro">' + (hs.intro || '') + '</div>';
+
+  if(kind === 'digits'){
+    let boxes = '';
+    for(let i = 0; i < hs.len; i++) boxes += '<span class="code-box"></span>';
+    let keys = '';
+    ['1','2','3','4','5','6','7','8','9'].forEach(n => { keys += '<button type="button" class="key" data-k="' + n + '">' + n + '</button>'; });
+    keys += '<button type="button" class="key key-util" data-k="del" aria-label="한 자리 지우기">⌫</button>';
+    keys += '<button type="button" class="key" data-k="0">0</button>';
+    keys += '<button type="button" class="key key-util" data-k="clr" aria-label="모두 지우기">지움</button>';
+    html += '<div class="code-display" id="code-display">' + boxes + '</div>' +
+      '<p class="lock-msg" id="lock-msg" role="status" aria-live="polite">숫자를 눌러 비밀번호를 맞혀 보세요!</p>' +
+      '<div class="keypad" id="keypad">' + keys + '</div>';
+  } else if(kind === 'seq'){
+    let slots = '';
+    for(let i = 0; i < hs.answer.length; i++) slots += '<span class="seq-slot"></span>';
+    let opts = '';
+    hs.options.forEach(o => {
+      opts += '<button type="button" class="seq-opt" data-opt="' + o.id + '">' +
+        (o.swatch ? '<span class="swatch" style="background:' + o.swatch + '"></span>' : '<span aria-hidden="true">' + (o.emoji || '') + '</span>') +
+        '<span>' + o.label + '</span></button>';
+    });
+    html += '<p class="seq-prompt">' + (hs.prompt || '순서대로 눌러 보세요!') + '</p>' +
+      '<div class="seq-slots" id="seq-slots">' + slots + '</div>' +
+      '<p class="lock-msg" id="lock-msg" role="status" aria-live="polite">' + (hs.seqHint || '') + '</p>' +
+      '<div class="seq-options" id="seq-options">' + opts + '</div>';
+  } else if(kind === 'key'){
+    const has = state.inventory.some(it => it.id === hs.needs);
+    html += '<div class="key-lock-box"><div class="key-lock-icon" aria-hidden="true">' + (has ? '🔑' : '🔒') + '</div>' +
+      '<p>' + (has ? '주머니에 <b>' + hs.needName + '</b>이(가) 있어요!' : hs.noKey) + '</p></div>';
+    if(has) html += '<button type="button" class="btn-primary wide" id="use-key">' + hs.keyBtn + '</button>';
+  }
+
+  const body = openModal(hs.title, html);
+
+  if(kind === 'digits'){
+    let entered = '';
+    const display = $('#code-display', body);
+    const msg = $('#lock-msg', body);
+    const paint = function(){
+      for(let i = 0; i < display.children.length; i++){
+        const b = display.children[i];
+        b.textContent = entered[i] || '';
+        b.classList.toggle('filled', i < entered.length);
+      }
+    };
+    $('#keypad', body).addEventListener('click', function(e){
+      const btn = e.target.closest('.key');
+      if(!btn) return;
+      const k = btn.dataset.k;
+      Sound.play('tap');
+      if(k === 'del'){ entered = entered.slice(0, -1); paint(); return; }
+      if(k === 'clr'){ entered = ''; paint(); return; }
+      if(entered.length >= hs.len) return;
+      entered += k;
+      paint();
+      if(entered.length === hs.len){
+        if(entered === hs.code){
+          msg.textContent = '';
+          msg.className = 'lock-msg ok';
+          onLockSolved(room, hs, uid);
+        } else {
+          state.wrong++;
+          Sound.play('wrong');
+          shakeSheet();
+          display.classList.add('bad');
+          msg.textContent = hs.wrongMsg || '앗, 비밀번호가 아니야! 다시 해 봐.';
+          msg.className = 'lock-msg err';
+          entered = '';
+          setTimeout(function(){ paint(); display.classList.remove('bad'); }, 450);
+        }
+      }
+    });
+  } else if(kind === 'seq'){
+    let picked = [];
+    const slotsEl = $('#seq-slots', body);
+    const msgEl = $('#lock-msg', body);
+    const paintSeq = function(){
+      for(let i = 0; i < slotsEl.children.length; i++){
+        const s = slotsEl.children[i];
+        const o = picked[i];
+        if(o && o.swatch){
+          s.innerHTML = '<span class="swatch" style="background:' + o.swatch + '"></span>';
+        } else {
+          s.textContent = o ? (o.emoji || '') : '';
+        }
+        s.classList.toggle('filled', !!o);
+      }
+    };
+    $('#seq-options', body).addEventListener('click', function(e){
+      const btn = e.target.closest('.seq-opt');
+      if(!btn) return;
+      if(picked.length >= hs.answer.length) return;
+      const o = hs.options.find(it => it.id === btn.dataset.opt);
+      if(!o) return;
+      Sound.play('tap');
+      picked.push(o);
+      paintSeq();
+      if(picked.length === hs.answer.length){
+        const ok = picked.every((it, i) => it.id === hs.answer[i]);
+        if(ok){
+          msgEl.textContent = '';
+          msgEl.className = 'lock-msg ok';
+          onLockSolved(room, hs, uid);
+        } else {
+          state.wrong++;
+          Sound.play('wrong');
+          shakeSheet();
+          msgEl.textContent = hs.wrongMsg || '앗, 순서가 달라! 처음부터 다시 해 봐.';
+          msgEl.className = 'lock-msg err';
+          picked = [];
+          setTimeout(paintSeq, 450);
+        }
+      }
+    });
+  } else if(kind === 'key'){
+    const ub = $('#use-key', body);
+    if(ub) ub.addEventListener('click', function(){
+      Sound.play('unlock');
+      onLockSolved(room, hs, uid);
+    });
+  }
+}
+
+function onLockSolved(room, hs, uid){
+  state.solved[uid] = true;
+  if(hs.reward){
+    if(!state.inventory.some(it => it.id === hs.reward.id)) state.inventory.push(hs.reward);
+    persist();
+    updateBag();
+    refreshHotspot(uid);
+    Sound.play('correct');
+  } else if(hs.onSolve === 'final'){
+    persist();
+    refreshHotspot(uid);
+    Sound.play('unlock');
+  } else {
+    persist();
+    refreshHotspot(uid);
+    Sound.play('correct');
+  }
+  showLockSuccess(room, hs, uid, true);
+}
+
+function showLockSuccess(room, hs, uid, justSolved){
+  let rewardHtml = '';
+  if(hs.reward){
+    rewardHtml = '<div class="reward-card"><span class="reward-emoji" aria-hidden="true">' + hs.reward.emoji + '</span>' +
+      '<div><b>' + hs.reward.name + '</b><span>' + hs.reward.desc + '</span></div></div>';
+  }
+  let btnHtml;
+  if(hs.onSolve === 'next'){
+    btnHtml = '<button type="button" class="btn-primary wide" id="lock-next">' + (hs.gotoMsg || '다음 방으로 →') + '</button>';
+  } else if(hs.onSolve === 'final'){
+    btnHtml = '<button type="button" class="btn-primary wide" id="lock-final">밖으로 나가기! 🎉</button>';
+  } else {
+    btnHtml = '<button type="button" class="btn-primary wide" id="lock-done">좋아, 계속 살펴볼래!</button>';
+  }
+  const html = zoomFrame(room.img, hs) +
+    '<div class="success-panel">' +
+      '<div class="success-emoji" aria-hidden="true">' + (hs.onSolve === 'final' ? '🚪✨' : (hs.reward ? '🎁✨' : '🎉')) + '</div>' +
+      '<p class="success-text">' + (hs.success || '정답이에요!') + '</p>' +
+      rewardHtml +
+      btnHtml +
+    '</div>';
+  const body = openModal(hs.title, html);
+  if(hs.onSolve === 'next'){
+    $('#lock-next', body).addEventListener('click', function(){ Sound.play('unlock'); closeModal(); nextRoom(); });
+  } else if(hs.onSolve === 'final'){
+    $('#lock-final', body).addEventListener('click', function(){ closeModal(); finishGame(); });
+  } else {
+    $('#lock-done', body).addEventListener('click', function(){ Sound.play('tap'); closeModal(); });
+  }
+}
+
+function nextRoom(){
+  const g = GAME[state.diff];
+  if(state.room < g.rooms.length - 1){
+    state.room++;
+    persist();
+    renderRoom();
+    try{ window.scrollTo(0, 0); }catch(e){}
+  } else {
+    finishGame();
+  }
+}
+
+/* ════════════════════════════════════════════════
+   9. 힌트 · 주머니 · 나가기
+   ════════════════════════════════════════════════ */
+function openHintModal(){
+  const g = GAME[state.diff];
+  const room = g.rooms[state.room];
+  const h1key = state.room + ':0', h2key = state.room + ':1';
+  const block = function(title, key, text){
+    const open = !!state.hintsOpen[key];
+    return '<div class="hint-block"><div class="hint-head">' + title + '</div>' +
+      (open
+        ? '<p class="hint-text">' + text + '</p>'
+        : '<button type="button" class="btn-ghost wide" data-reveal="' + key + '">' + title.split(' · ')[0] + ' 보기</button>') +
+      '</div>';
+  };
+  const html = '<p class="hint-top">' + room.name + ' · 힌트는 2단계예요.<br><span class="small">많이 쓸수록 별이 적어져요. (1개까지 별 3개 · 3개까지 별 2개) · 지금까지 쓴 힌트: <b>' + state.hintsUsed + '개</b></span></p>' +
+    block('💡 힌트 1 · 어떤 곳을 볼까?', h1key, room.hints[0]) +
+    block('💡 힌트 2 · 거의 정답!', h2key, room.hints[1]);
+  const body = openModal('힌트', html);
+  body.onclick = function(e){
+    const b = e.target.closest('[data-reveal]');
+    if(!b) return;
+    const key = b.dataset.reveal;
+    if(!state.hintsOpen[key]){
+      state.hintsOpen[key] = true;
+      state.hintsUsed++;
+      persist();
+      Sound.play('pickup');
+    }
+    openHintModal();
+  };
+}
+
+function openBagModal(){
+  const items = state.inventory;
+  const itemsHtml = items.length
+    ? items.map(it => '<div class="reward-card"><span class="reward-emoji" aria-hidden="true">' + it.emoji + '</span><div><b>' + it.name + '</b><span>' + it.desc + '</span></div></div>').join('')
+    : '<p class="empty-msg">주머니가 아직 비어 있어요. 반짝이는 곳을 눌러 물건을 찾아보세요!</p>';
+  const notes = state.notes.filter(uid => !!findHotspot(uid));
+  const notesHtml = notes.length
+    ? notes.map(uid => {
+        const ref = findHotspot(uid);
+        return '<button type="button" class="note-item" data-note="' + uid + '"><span class="note-emoji" aria-hidden="true">' + ref.hs.icon + '</span>' +
+          '<span><b>' + ref.hs.title + '</b><small>' + (ref.hs.note || '') + '</small></span></button>';
+      }).join('')
+    : '<p class="empty-msg">아직 모은 단서 메모가 없어요.</p>';
+  const html = '<h4 class="bag-h">🎒 주머니 속 물건</h4>' + itemsHtml +
+    '<h4 class="bag-h">📒 단서 메모</h4>' + notesHtml;
+  const body = openModal('주머니', html);
+  body.onclick = function(e){
+    const b = e.target.closest('[data-note]');
+    if(!b) return;
+    Sound.play('tap');
+    const ref = findHotspot(b.dataset.note);
+    if(!ref) return;
+    openClueModal(GAME[state.diff].rooms[ref.roomIdx], ref.hs, b.dataset.note, false);
+  };
+}
+
+function openExitModal(){
+  const html = '<div class="confirm-box">' +
+    '<div class="confirm-emoji" aria-hidden="true">🍭</div>' +
+    '<p>그만하고 나갈까요?<br><span class="small">지금까지의 진행은 저장되어 나중에 <b>이어서 하기</b>로 계속할 수 있어요.</span></p>' +
+    '<div class="confirm-btns"><button type="button" class="btn-ghost" id="exit-stay">계속 하기</button>' +
+    '<button type="button" class="btn-primary" id="exit-go">나가기</button></div></div>';
+  const body = openModal('잠깐!', html);
+  $('#exit-stay', body).addEventListener('click', function(){ Sound.play('tap'); closeModal(); });
+  $('#exit-go', body).addEventListener('click', function(){
+    Sound.play('tap');
+    if(state){
+      // 아무것도 안 하고 나가면 이어서 하기 기록을 남기지 않는다
+      if(state.room > 0 || Object.keys(state.solved).length > 0) persist();
+      else removeLS(KEY_SAVE + state.diff);
+    }
+    stopTimer();
+    state = null;
+    closeModal();
+    renderHome();
+  });
+}
+
+/* ════════════════════════════════════════════════
+   10. 클리어
+   ════════════════════════════════════════════════ */
+function launchConfetti(){
+  const box = $('#confetti');
+  if(!box) return;
+  box.innerHTML = '';
+  const colors = ['#FF9DBE', '#FFD65C', '#9BE3C4', '#B49BEE', '#FFB37A', '#8ED0FF', '#FFFFFF'];
+  for(let i = 0; i < 34; i++){
+    const s = document.createElement('span');
+    const w = 7 + Math.random() * 6;
+    const h = 10 + Math.random() * 9;
+    s.style.left = (Math.random() * 100).toFixed(1) + '%';
+    s.style.width = w.toFixed(1) + 'px';
+    s.style.height = h.toFixed(1) + 'px';
+    s.style.background = colors[i % colors.length];
+    s.style.borderRadius = (i % 3 === 0) ? '50%' : '3px';
+    s.style.animationDuration = (2.6 + Math.random() * 2.2).toFixed(2) + 's';
+    s.style.animationDelay = (Math.random() * 1.6).toFixed(2) + 's';
+    box.appendChild(s);
+  }
+}
+
+function finishGame(){
+  const elapsed = elapsedSec();
+  pauseTimer();
+  state.elapsed = elapsed;
+  stopTimer();
+
+  const g = GAME[state.diff];
+  const stars = state.hintsUsed <= 1 ? 3 : (state.hintsUsed <= 3 ? 2 : 1);
+  const prev = loadRecord(state.diff) || { clears: 0, bestStars: 0, bestTime: 0, bestHints: 0 };
+  const isNew = prev.clears === 0 || stars > prev.bestStars || (stars === prev.bestStars && elapsed < prev.bestTime);
+  const rec = {
+    clears: prev.clears + 1,
+    bestStars: isNew ? stars : prev.bestStars,
+    bestTime: isNew ? elapsed : prev.bestTime,
+    bestHints: isNew ? state.hintsUsed : prev.bestHints,
+    lastAt: Date.now()
+  };
+  saveRecord(state.diff, rec);
+  removeLS(KEY_SAVE + state.diff);
+
+  const prefix = stars === 3 ? '환상의' : (stars === 2 ? '멋진' : '용감한');
+  $('#clear-title').textContent = prefix + ' ' + g.trail;
+  $('#clear-sub').textContent = g.name + ' · ' + g.level;
+  let starHtml = '';
+  for(let i = 1; i <= 3; i++) starHtml += '<span class="' + (i <= stars ? 'on' : 'off') + '" aria-hidden="true">★</span>';
+  starHtml += '<span class="sr-only">별 ' + stars + '개 (3개 만점)</span>';
+  $('#clear-stars').innerHTML = starHtml;
+  $('#clear-time').textContent = fmtTime(elapsed);
+  $('#clear-hints').textContent = state.hintsUsed + '개';
+  $('#clear-count').textContent = rec.clears + '회';
+  $('#clear-record').hidden = !isNew;
+
+  showScreen('clear');
+  launchConfetti();
+  Sound.play('clear');
+}
+
+/* ════════════════════════════════════════════════
+   11. 음소거 · 이벤트 연결
+   ════════════════════════════════════════════════ */
+function updateMuteButtons(){
+  const muted = Sound.isMuted();
+  $$('.mute-btn').forEach(b => {
+    b.textContent = muted ? '🔇' : '🔊';
+    b.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기');
+    b.setAttribute('aria-pressed', muted ? 'true' : 'false');
+  });
+}
+function toggleMute(){
+  Sound.toggle();
+  updateMuteButtons();
+  if(!Sound.isMuted()) Sound.play('tap');
+}
+
+function bindEvents(){
+  $$('.mute-btn').forEach(b => b.addEventListener('click', toggleMute));
+  $('#btn-home').addEventListener('click', function(){ Sound.play('tap'); openExitModal(); });
+  $('#btn-hint').addEventListener('click', function(){ Sound.play('tap'); openHintModal(); });
+  $('#btn-bag').addEventListener('click', function(){ Sound.play('tap'); openBagModal(); });
+  $('#modal-close').addEventListener('click', function(){ Sound.play('tap'); closeModal(); });
+  $('#modal-backdrop').addEventListener('click', function(){ Sound.play('tap'); closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalOpenFlag){ Sound.play('tap'); closeModal(); }
+  });
+  $('#btn-again').addEventListener('click', function(){
+    Sound.play('tap');
+    if(state) startNew(state.diff);
+  });
+  $('#btn-other').addEventListener('click', function(){
+    Sound.play('tap');
+    stopTimer();
+    state = null;
+    renderHome();
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!state) return;
+    const onGame = !$('#screen-game').hidden;
+    if(!onGame) return;
+    if(document.hidden){ pauseTimer(); }
+    else if(segStart === null && !timerId){ resumeTimer(); }
+    else if(segStart === null){ segStart = Date.now(); }
+  });
+}
+
+/* ════════════════════════════════════════════════
+   12. 시작
+   ════════════════════════════════════════════════ */
+bindEvents();
+renderHome();
+})();
+</script>
+</body>
+</html>
